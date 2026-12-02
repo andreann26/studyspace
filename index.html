@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace | Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">✦</span> studyspace
+        </a>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#tasks">My Tasks</a>
+            <a href="#focus">Focus Timer</a>
+        </nav>
+
+        <div class="date-pill" id="todayLabel">
+            Your study space
+        </div>
+    </header>
+
+    <main class="page-wrap" id="dashboard">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL STUDY COMPANION</p>
+
+                <h1>
+                    Make today<br>
+                    <span>count.</span>
+                </h1>
+
+                <p class="welcome-copy">
+                    A little progress every day adds up.
+                    Plan your work, stay focused, and celebrate
+                    what you finish.
+                </p>
+
+                <a class="primary-link" href="#tasks">
+                    Plan my day <span>↗</span>
+                </a>
+            </div>
+
+            <div class="welcome-art">
+                <div class="sun"></div>
+                <div class="plant">✳</div>
+                <div class="book book-back"></div>
+                <div class="book book-front"></div>
+                <div class="cup"><span>☕</span></div>
+                <div class="pencil"></div>
+                <div class="art-note">
+                    one task<br>at a time.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Tasks completed</span>
+                    <span class="stat-icon lilac">✓</span>
+                </div>
+
+                <strong id="completedCount">0</strong>
+                <small>Keep up the momentum</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Tasks remaining</span>
+                    <span class="stat-icon peach">↗</span>
+                </div>
+
+                <strong id="remainingCount">0</strong>
+                <small>One step at a time</small>
+            </article>
+
+            <article class="stat-card progress-card">
+                <div class="stat-top">
+                    <span>Daily progress</span>
+                    <span class="stat-icon mint">◎</span>
+                </div>
+
+                <strong id="progressPercent">0%</strong>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <small id="progressCaption">
+                    Your day is just getting started
+                </small>
+            </article>
+
+        </section>
+
+        <!-- Main Content -->
+        <section class="content-grid">
+
+            <!-- Task Manager -->
+            <section class="panel tasks-panel" id="tasks">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">STAY ON TRACK</p>
+                        <h2>Today's tasks</h2>
+                    </div>
+
+                    <span class="task-date" id="taskDate"></span>
+
+                </div>
+
+                <form id="taskForm" class="task-form">
+
+                    <input
+                        id="taskInput"
+                        type="text"
+                        maxlength="70"
+                        placeholder="What do you need to get done?"
+                        required
+                    >
+
+                    <select id="subjectInput">
+                        <option value="General">General</option>
+                        <option>Mathematics</option>
+                        <option>Computer Science</option>
+                        <option>Physics</option>
+                        <option>English</option>
+                        <option>Other</option>
+                    </select>
+
+                    <button type="submit">+ Add task</button>
+
+                </form>
+
+                <!-- Task Filters -->
+                <div class="filters">
+
+                    <button class="filter active" data-filter="all">
+                        All tasks
+                    </button>
+
+                    <button class="filter" data-filter="active">
+                        To do
+                    </button>
+
+                    <button class="filter" data-filter="done">
+                        Completed
+                    </button>
+
+                </div>
+
+                <ul id="taskList" class="task-list"></ul>
+
+                <p id="emptyState" class="empty-state">
+                    No tasks here yet. Add one above to get started ✨
+                </p>
+
+            </section>
+
+            <!-- Side Section -->
+            <aside class="side-column">
+
+                <!-- Motivational Quotes -->
+                <section class="panel quote-panel">
+
+                    <div class="quote-mark">“</div>
+
+                    <p id="quoteText">
+                        The secret of getting ahead is getting started.
+                    </p>
+
+                    <small id="quoteAuthor">
+                        — Mark Twain
+                    </small>
+
+                    <button id="newQuote" class="text-button">
+                        Another thought ↗
+                    </button>
+
+                </section>
+
+                <!-- Focus Timer -->
+                <section class="panel timer-panel" id="focus">
+
+                    <p class="eyebrow">FOCUS SESSION</p>
+
+                    <h2>Time to focus.</h2>
+
+                    <p class="timer-sub">
+                        Take it one session at a time.
+                    </p>
+
+                    <div class="timer-circle">
+
+                        <div>
+                            <strong id="timerDisplay">25:00</strong>
+                            <span>MINUTES</span>
+                        </div>
+
+                    </div>
+
+                    <div class="timer-controls">
+
+                        <button id="timerStart" class="timer-start">
+                            Start focus
+                        </button>
+
+                        <button id="timerReset" class="timer-reset">
+                            ↺
+                        </button>
+
+                    </div>
+
+                    <div class="timer-modes">
+
+                        <button class="mode active" data-minutes="25">
+                            Focus 25
+                        </button>
+
+                        <button class="mode" data-minutes="5">
+                            Short break 5
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            <span>studyspace ✦</span>
+            <span>Small steps. Big progress.</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
